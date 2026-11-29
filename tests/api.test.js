@@ -4,14 +4,14 @@ const { createDb } = require("../src/db");
 
 // Jede Testdatei bekommt eine frische In-Memory-Datenbank,
 // damit Tests sich nicht gegenseitig beeinflussen.
-function buildTestApp() {
-  const db = createDb(":memory:");
+async function buildTestApp() {
+  const db = await createDb(":memory:");
   return createApp(db);
 }
 
 describe("GET /api/expenses", () => {
   it("liefert ein leeres Array, wenn noch keine Ausgaben existieren", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     const res = await request(app).get("/api/expenses");
 
     expect(res.status).toBe(200);
@@ -19,7 +19,7 @@ describe("GET /api/expenses", () => {
   });
 
   it("liefert alle erfassten Ausgaben", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     await request(app)
       .post("/api/expenses")
       .send({ description: "Miete", amount: 450, category: "Miete" });
@@ -36,7 +36,7 @@ describe("GET /api/expenses", () => {
   });
 
   it("filtert nach Kategorie, wenn ein Query-Parameter angegeben wird", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     await request(app)
       .post("/api/expenses")
       .send({ description: "Miete", amount: 450, category: "Miete" });
@@ -53,7 +53,7 @@ describe("GET /api/expenses", () => {
 
 describe("POST /api/expenses", () => {
   it("legt eine neue Ausgabe an und gibt sie zurück", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     const res = await request(app)
       .post("/api/expenses")
       .send({ description: "Mensa", amount: 4.5, category: "Lebensmittel" });
@@ -66,9 +66,24 @@ describe("POST /api/expenses", () => {
     });
     expect(res.body.id).toBeDefined();
   });
+  
+  it("legt eine zweite Ausgabe an", async () => {
+    const app = await buildTestApp();
+    const res = await request(app)
+      .post("/api/expenses")
+      .send({ description: "Kaffee", amount: 3, category: "Lebensmittel" });
+
+    expect(res.status).toBe(201);
+    expect(res.body).toMatchObject({
+      description: "Kaffee",
+      amount: 3,
+      category: "Lebensmittel",
+    });
+    expect(res.body.id).toBeDefined();
+  });
 
   it("lehnt eine Ausgabe ohne Beschreibung ab", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     const res = await request(app)
       .post("/api/expenses")
       .send({ amount: 10, category: "Sonstiges" });
@@ -78,7 +93,7 @@ describe("POST /api/expenses", () => {
   });
 
   it("lehnt einen negativen oder fehlenden Betrag ab", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     const res = await request(app)
       .post("/api/expenses")
       .send({ description: "Test", amount: -5, category: "Sonstiges" });
@@ -88,7 +103,7 @@ describe("POST /api/expenses", () => {
   });
 
   it("lehnt eine Ausgabe ohne Kategorie ab", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     const res = await request(app)
       .post("/api/expenses")
       .send({ description: "Test", amount: 10 });
@@ -100,7 +115,7 @@ describe("POST /api/expenses", () => {
 
 describe("GET /api/expenses/summary", () => {
   it("berechnet die Gesamtsumme und die Summe pro Kategorie korrekt", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     await request(app)
       .post("/api/expenses")
       .send({ description: "Miete", amount: 450, category: "Miete" });
@@ -125,7 +140,7 @@ describe("GET /api/expenses/summary", () => {
 
 describe("DELETE /api/expenses/:id", () => {
   it("löscht eine bestehende Ausgabe", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     const created = await request(app)
       .post("/api/expenses")
       .send({ description: "Kino", amount: 12, category: "Freizeit" });
@@ -138,7 +153,7 @@ describe("DELETE /api/expenses/:id", () => {
   });
 
   it("gibt 404 zurück, wenn die Ausgabe nicht existiert", async () => {
-    const app = buildTestApp();
+    const app = await buildTestApp();
     const res = await request(app).delete("/api/expenses/9999");
     expect(res.status).toBe(404);
   });
