@@ -17,7 +17,7 @@ auch wirklich eingehalten werden.
 - **Backend:** Node.js + [Express](https://expressjs.com/)
 - **Datenbank:** SQLite über [sql.js](https://github.com/sql-js/sql.js) (SQLite als WebAssembly – läuft ohne native Build-Abhängigkeiten auf jeder Node.js-Version)
 - **Frontend:** Vanilla HTML/CSS/JavaScript (bewusst ohne Framework, um die API-Kommunikation direkt zu zeigen)
-- **Tests:** [Jest](https://jestjs.io/) + [Supertest](https://github.com/forwardemail/supertest) für automatisierte API-Tests
+- **Tests:** [Jest](https://jestjs.io/) + [Supertest](https://github.com/forwardemail/supertest) für API-Tests, [Playwright](https://playwright.dev/) für End-to-End-Tests im Browser
 
 ## Features
 
@@ -31,6 +31,10 @@ auch wirklich eingehalten werden.
 
 ```
 expense-tracker/
+├── e2e/
+│   ├── seite.e2e.js       # Playwright: Startseite
+│   └── ausgabe.e2e.js     # Playwright: Ausgabe anlegen und löschen
+├── playwright.config.js
 ├── public/          # Frontend (HTML, CSS, JS)
 ├── src/
 │   ├── app.js        # Express-App & alle Routen
@@ -52,13 +56,23 @@ npm start
 
 Danach ist die App unter [http://localhost:3000](http://localhost:3000) erreichbar.
 
-## Tests ausführen
+## Tests
 
-```bash
-npm test
-```
+Das Projekt hat zwei Arten von automatischen Tests:
 
-Die Testsuite deckt ab:
+- **API-Tests** (Jest und Supertest): prüfen die REST-API und die Datenbank.
+  ```bash
+  npm test
+  ```
+- **End-to-End-Tests** (Playwright): öffnen die App in einem echten Browser,
+  tragen eine Ausgabe ein, prüfen die Liste und löschen sie wieder.
+  Beim ersten Mal einmalig den Browser installieren:
+  ```bash
+  npx playwright install chromium
+  npm run test:e2e
+  ```
+
+Die API-Tests decken ab:
 - Anlegen, Abrufen, Filtern und Löschen von Ausgaben
 - Validierungsfehler (fehlende Beschreibung, negativer Betrag, fehlende Kategorie)
 - Korrekte Berechnung der Summen in der Übersicht
