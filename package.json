@@ -1,7 +1,7 @@
 {
   "name": "expense-tracker",
   "version": "1.0.0",
-  "description": "Kleiner Full-Stack Ausgaben-Tracker mit Node.js, Express und SQLite",
+  "description": "Kleiner Full-Stack Ausgaben-Tracker mit Node.js, Express und SQLite (sql.js)",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -11,13 +11,14 @@
   "author": "Sara Hassar",
   "license": "MIT",
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=18.14.0"
   },
   "devDependencies": {
     "jest": "^30.4.2",
     "supertest": "^7.2.2"
   },
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "sql.js": "^1.14.1"
   }
 }

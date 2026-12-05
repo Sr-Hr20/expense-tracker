@@ -1,12 +1,11 @@
 const express = require("express");
 const path = require("node:path");
-const { createDb } = require("./db");
 
 /**
- * Builds the Express app. Accepts an optional db instance so tests
- * can inject an in-memory database instead of the real file.
+ * Builds the Express app. Expects an already-initialized db
+ * (see src/db.js createDb) so app.js itself has no async setup.
  */
-function createApp(db = createDb()) {
+function createApp(db) {
   const app = express();
   app.use(express.json());
   app.use(express.static(path.join(__dirname, "..", "public")));
