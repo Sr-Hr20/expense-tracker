@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "Kleiner Full-Stack Ausgaben-Tracker mit Node.js, Express und SQLite (sql.js)",
   "main": "src/server.js",
-  "scripts": {
-    "start": "node src/server.js",
-    "test": "jest"
-  },
+ "scripts": {
+  "start": "node src/server.js",
+  "test": "jest",
+  "test:e2e": "playwright test"
+},
   "keywords": [
     "nodejs",
     "express",
