@@ -15,7 +15,7 @@ auch wirklich eingehalten werden.
 ## Tech-Stack
 
 - **Backend:** Node.js + [Express](https://expressjs.com/)
-- **Datenbank:** SQLite über das eingebaute [`node:sqlite`](https://nodejs.org/api/sqlite.html)-Modul (kein zusätzliches Native-Package nötig)
+- **Datenbank:** SQLite über [sql.js](https://github.com/sql-js/sql.js) (SQLite als WebAssembly – läuft ohne native Build-Abhängigkeiten auf jeder Node.js-Version)
 - **Frontend:** Vanilla HTML/CSS/JavaScript (bewusst ohne Framework, um die API-Kommunikation direkt zu zeigen)
 - **Tests:** [Jest](https://jestjs.io/) + [Supertest](https://github.com/forwardemail/supertest) für automatisierte API-Tests
 
@@ -34,7 +34,7 @@ expense-tracker/
 ├── public/          # Frontend (HTML, CSS, JS)
 ├── src/
 │   ├── app.js        # Express-App & alle Routen
-│   ├── db.js         # Datenbank-Setup
+│   ├── db.js         # Datenbank-Setup (sql.js)
 │   └── server.js     # Einstiegspunkt
 ├── tests/
 │   └── api.test.js   # Automatisierte API-Tests
@@ -43,7 +43,7 @@ expense-tracker/
 
 ## Lokal starten
 
-Voraussetzung: Node.js **22.5 oder neuer** (wegen `node:sqlite`).
+Voraussetzung: Node.js **18 oder neuer** (keine native Kompilierung nötig).
 
 ```bash
 npm install
@@ -80,4 +80,4 @@ Die Testsuite deckt ab:
 
 ---
 
-Ein Lernprojekt von Sara Hassar – [GitHub](https://github.com/DEIN-GITHUB-NAME) · [LinkedIn](#)
+Ein Lernprojekt von Sara Hassar – [GitHub](https://github.com/Sr-Hr20) · [LinkedIn](#)
